@@ -1,0 +1,141 @@
+:root {
+  color: #1d2523;
+  background: #f3f5f4;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  display: grid;
+  gap: 20px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.125rem;
+}
+
+.lead,
+.empty,
+.counter,
+.books span {
+  color: #56625f;
+}
+
+.lead {
+  margin-top: 4px;
+}
+
+.panel {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #dbe1df;
+  border-radius: 10px;
+}
+
+.fields {
+  display: grid;
+  gap: 14px;
+}
+
+label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+input {
+  width: 100%;
+  padding: 9px 11px;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #87938f;
+  border-radius: 6px;
+}
+
+button {
+  justify-self: start;
+  padding: 9px 18px;
+  color: #fff;
+  background: #1f5c4d;
+  border: 1px solid #1f5c4d;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+button.secondary {
+  margin-top: 10px;
+  color: #1f5c4d;
+  background: #fff;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid #8fc4b5;
+  outline-offset: 1px;
+}
+
+.error {
+  color: #a3262a;
+}
+
+.search {
+  display: grid;
+  gap: 6px;
+}
+
+.counter {
+  font-size: 0.875rem;
+}
+
+.books {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.books li {
+  display: grid;
+  padding: 10px 0;
+  border-top: 1px solid #e6eae9;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 560px) {
+  .fields {
+    grid-template-columns: 1fr 1fr;
+  }
+}
