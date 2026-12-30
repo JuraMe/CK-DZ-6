@@ -2,6 +2,8 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import type { NewBook } from '../types.ts'
 
+const MAX_FIELD_LENGTH = 200
+
 interface BookFormProps {
   disabled: boolean
   onAdd: (newBook: NewBook) => Promise<void>
@@ -50,6 +52,7 @@ export function BookForm({ disabled, onAdd }: BookFormProps) {
           <input
             name="title"
             value={title}
+            maxLength={MAX_FIELD_LENGTH}
             disabled={sending}
             autoComplete="off"
             onChange={(event) => setTitle(event.target.value)}
@@ -60,6 +63,7 @@ export function BookForm({ disabled, onAdd }: BookFormProps) {
           <input
             name="author"
             value={author}
+            maxLength={MAX_FIELD_LENGTH}
             disabled={sending}
             autoComplete="off"
             onChange={(event) => setAuthor(event.target.value)}
