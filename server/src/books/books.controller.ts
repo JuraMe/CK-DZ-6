@@ -1,0 +1,19 @@
+import { Body, Controller, Get, Post } from '@nestjs/common';
+import type { Book } from './book.js';
+import { BooksService } from './books.service.js';
+import { parseNewBook } from './parse-new-book.js';
+
+@Controller('books')
+export class BooksController {
+  constructor(private readonly booksService: BooksService) {}
+
+  @Get()
+  findAll(): Book[] {
+    return this.booksService.findAll();
+  }
+
+  @Post()
+  create(@Body() body: unknown): Book {
+    return this.booksService.create(parseNewBook(body));
+  }
+}
